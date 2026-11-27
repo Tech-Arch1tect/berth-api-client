@@ -25,6 +25,7 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  GetApiV1ServersServeridStacksStacknameVulnscanHistoryParams,
   GetApiV1ServersServeridStacksStacknameVulnscanTrendParams,
   ResponseCompareScanData,
   ResponseEmpty,
@@ -243,22 +244,31 @@ export const usePostApiV1ServersServeridStacksStacknameVulnscan = <TError = Resp
       return useMutation(getPostApiV1ServersServeridStacksStacknameVulnscanMutationOptions(options), queryClient);
     }
     export const getGetApiV1ServersServeridStacksStacknameVulnscanHistoryUrl = (serverid: number,
-    stackname: string,) => {
+    stackname: string,
+    params?: GetApiV1ServersServeridStacksStacknameVulnscanHistoryParams,) => {
+  const normalizedParams = new URLSearchParams();
 
+  Object.entries(params || {}).forEach(([key, value]) => {
 
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
 
+  const stringifiedParams = normalizedParams.toString();
 
-  return `/api/v1/servers/${serverid}/stacks/${stackname}/vulnscan/history`
+  return stringifiedParams.length > 0 ? `/api/v1/servers/${serverid}/stacks/${stackname}/vulnscan/history?${stringifiedParams}` : `/api/v1/servers/${serverid}/stacks/${stackname}/vulnscan/history`
 }
 
 /**
- * Returns all vulnerability scans for a stack with summaries. Requires stacks.read permission.
+ * Returns one page of a stack's vulnerability scans with summaries, newest first. Requires stacks.read permission.
  * @summary Get scan history for stack
  */
 export const getApiV1ServersServeridStacksStacknameVulnscanHistory = async (serverid: number,
-    stackname: string, options?: Parameters<typeof apiClient>[1]): Promise<ResponseGetScansHistoryData> => {
+    stackname: string,
+    params?: GetApiV1ServersServeridStacksStacknameVulnscanHistoryParams, options?: Parameters<typeof apiClient>[1]): Promise<ResponseGetScansHistoryData> => {
 
-  return apiClient<ResponseGetScansHistoryData>(getGetApiV1ServersServeridStacksStacknameVulnscanHistoryUrl(serverid,stackname),
+  return apiClient<ResponseGetScansHistoryData>(getGetApiV1ServersServeridStacksStacknameVulnscanHistoryUrl(serverid,stackname,params),
   {
     ...options,
     method: 'GET'
@@ -272,24 +282,26 @@ export const getApiV1ServersServeridStacksStacknameVulnscanHistory = async (serv
 
 
 export const getGetApiV1ServersServeridStacksStacknameVulnscanHistoryQueryKey = (serverid: number,
-    stackname: string,) => {
+    stackname: string,
+    params?: GetApiV1ServersServeridStacksStacknameVulnscanHistoryParams,) => {
     return [
-    `/api/v1/servers/${serverid}/stacks/${stackname}/vulnscan/history`
+    `/api/v1/servers/${serverid}/stacks/${stackname}/vulnscan/history`, ...(params ? [params] : [])
     ] as const;
     }
 
 
 export const getGetApiV1ServersServeridStacksStacknameVulnscanHistoryQueryOptions = <TData = Awaited<ReturnType<typeof getApiV1ServersServeridStacksStacknameVulnscanHistory>>, TError = ResponseEmpty>(serverid: number,
-    stackname: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1ServersServeridStacksStacknameVulnscanHistory>>, TError, TData>>, request?: SecondParameter<typeof apiClient>}
+    stackname: string,
+    params?: GetApiV1ServersServeridStacksStacknameVulnscanHistoryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1ServersServeridStacksStacknameVulnscanHistory>>, TError, TData>>, request?: SecondParameter<typeof apiClient>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetApiV1ServersServeridStacksStacknameVulnscanHistoryQueryKey(serverid,stackname);
+  const queryKey =  queryOptions?.queryKey ?? getGetApiV1ServersServeridStacksStacknameVulnscanHistoryQueryKey(serverid,stackname,params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiV1ServersServeridStacksStacknameVulnscanHistory>>> = ({ signal }) => getApiV1ServersServeridStacksStacknameVulnscanHistory(serverid,stackname, { signal, ...requestOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiV1ServersServeridStacksStacknameVulnscanHistory>>> = ({ signal }) => getApiV1ServersServeridStacksStacknameVulnscanHistory(serverid,stackname,params, { signal, ...requestOptions });
 
 
 
@@ -304,7 +316,8 @@ export type GetApiV1ServersServeridStacksStacknameVulnscanHistoryQueryError = Re
 
 export function useGetApiV1ServersServeridStacksStacknameVulnscanHistory<TData = Awaited<ReturnType<typeof getApiV1ServersServeridStacksStacknameVulnscanHistory>>, TError = ResponseEmpty>(
  serverid: number,
-    stackname: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1ServersServeridStacksStacknameVulnscanHistory>>, TError, TData>> & Pick<
+    stackname: string,
+    params: undefined |  GetApiV1ServersServeridStacksStacknameVulnscanHistoryParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1ServersServeridStacksStacknameVulnscanHistory>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getApiV1ServersServeridStacksStacknameVulnscanHistory>>,
           TError,
@@ -315,7 +328,8 @@ export function useGetApiV1ServersServeridStacksStacknameVulnscanHistory<TData =
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useGetApiV1ServersServeridStacksStacknameVulnscanHistory<TData = Awaited<ReturnType<typeof getApiV1ServersServeridStacksStacknameVulnscanHistory>>, TError = ResponseEmpty>(
  serverid: number,
-    stackname: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1ServersServeridStacksStacknameVulnscanHistory>>, TError, TData>> & Pick<
+    stackname: string,
+    params?: GetApiV1ServersServeridStacksStacknameVulnscanHistoryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1ServersServeridStacksStacknameVulnscanHistory>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getApiV1ServersServeridStacksStacknameVulnscanHistory>>,
           TError,
@@ -326,7 +340,8 @@ export function useGetApiV1ServersServeridStacksStacknameVulnscanHistory<TData =
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useGetApiV1ServersServeridStacksStacknameVulnscanHistory<TData = Awaited<ReturnType<typeof getApiV1ServersServeridStacksStacknameVulnscanHistory>>, TError = ResponseEmpty>(
  serverid: number,
-    stackname: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1ServersServeridStacksStacknameVulnscanHistory>>, TError, TData>>, request?: SecondParameter<typeof apiClient>}
+    stackname: string,
+    params?: GetApiV1ServersServeridStacksStacknameVulnscanHistoryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1ServersServeridStacksStacknameVulnscanHistory>>, TError, TData>>, request?: SecondParameter<typeof apiClient>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
@@ -335,11 +350,12 @@ export function useGetApiV1ServersServeridStacksStacknameVulnscanHistory<TData =
 
 export function useGetApiV1ServersServeridStacksStacknameVulnscanHistory<TData = Awaited<ReturnType<typeof getApiV1ServersServeridStacksStacknameVulnscanHistory>>, TError = ResponseEmpty>(
  serverid: number,
-    stackname: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1ServersServeridStacksStacknameVulnscanHistory>>, TError, TData>>, request?: SecondParameter<typeof apiClient>}
+    stackname: string,
+    params?: GetApiV1ServersServeridStacksStacknameVulnscanHistoryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1ServersServeridStacksStacknameVulnscanHistory>>, TError, TData>>, request?: SecondParameter<typeof apiClient>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetApiV1ServersServeridStacksStacknameVulnscanHistoryQueryOptions(serverid,stackname,options)
+  const queryOptions = getGetApiV1ServersServeridStacksStacknameVulnscanHistoryQueryOptions(serverid,stackname,params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

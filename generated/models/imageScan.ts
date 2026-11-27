@@ -7,6 +7,7 @@
  */
 import type { DeletedAt } from './deletedAt';
 import type { ImageVulnerability } from './imageVulnerability';
+import type { ScanImageFailure } from './scanImageFailure';
 import type { ScanScope } from './scanScope';
 import type { ScanServiceImage } from './scanServiceImage';
 
@@ -17,6 +18,7 @@ export interface ImageScan {
   created_at: string;
   deleted_at?: DeletedAt;
   error_message?: string;
+  failed_images?: ScanImageFailure[];
   full_coverage: boolean;
   /** @minimum 0 */
   id: number;

@@ -7,23 +7,15 @@
  */
 import type { DeletedAt } from './deletedAt';
 
-export interface Server {
-  backups_enabled: boolean;
+export interface ScanImageFailure {
   created_at: string;
   deleted_at?: DeletedAt;
-  description: string;
-  host: string;
+  error: string;
   /** @minimum 0 */
   id: number;
-  is_active: boolean;
-  name: string;
-  port: number;
-  /**
-     * @minimum 0
-     * @nullable
-     */
-  s3_bucket_id?: number | null;
-  /** @nullable */
-  skip_ssl_verification?: boolean | null;
+  image_name: string;
+  /** @minimum 0 */
+  scan_id: number;
+  status: string;
   updated_at: string;
 }

@@ -6,8 +6,6 @@
  * OpenAPI spec version: 1.0.0
  */
 import type { DeletedAt } from './deletedAt';
-import type { Server } from './server';
-import type { User } from './user';
 
 export interface OperationLog {
   command: string;
@@ -25,7 +23,6 @@ export interface OperationLog {
   last_message_at?: string | null;
   operation_id: string;
   options?: string;
-  server: Server;
   /** @minimum 0 */
   server_id: number;
   services?: string;
@@ -36,7 +33,6 @@ export interface OperationLog {
   success?: boolean | null;
   summary?: string;
   updated_at: string;
-  user: User;
   /** @minimum 0 */
   user_id: number;
 }
