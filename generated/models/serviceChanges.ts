@@ -34,5 +34,7 @@ export interface ServiceChanges {
   /** @nullable */
   restart?: string | null;
   /** @nullable */
+  secrets?: string[] | null;
+  /** @nullable */
   volumes?: VolumeMount2[] | null;
 }
