@@ -35,6 +35,7 @@ import type {
   GetApiV1AdminPermissionsParams,
   GetApiV1AdminSecurityAuditLogsParams,
   PostApiV1AdminMigrationImportBody,
+  ReplaceStackPermissionsRequest,
   ResponseAdminCreateServerData,
   ResponseAdminListServersData,
   ResponseAdminUpdateServerData,
@@ -55,6 +56,7 @@ import type {
   ResponseRoleWithPermissions,
   ResponseSecurityAuditLogInfo,
   ResponseSecurityAuditLogInfo2,
+  ResponseStackPermissionRule,
   ResponseStatsResponseData,
   ResponseUserInfo,
   RevokeRoleRequest,
@@ -1378,6 +1380,78 @@ export const usePostApiV1AdminRolesRoleIdStackPermissions = <TError = ResponseEm
         TContext
       > => {
       return useMutation(getPostApiV1AdminRolesRoleIdStackPermissionsMutationOptions(options), queryClient);
+    }
+    export const getPutApiV1AdminRolesRoleIdStackPermissionsUrl = (roleId: number,) => {
+
+
+
+
+  return `/api/v1/admin/roles/${roleId}/stack-permissions`
+}
+
+/**
+ * Replaces every stack permission rule of a role with the given list in one transaction. Each rule is checked with the same rules as creating a single one; if any rule cannot be saved nothing changes and the response names each failing rule by its index (details key rules.N). Duplicate rules are merged and unchanged rules keep their IDs. An empty list removes every rule. Requires admin permissions.
+ * @summary Replace a role's stack permissions
+ */
+export const putApiV1AdminRolesRoleIdStackPermissions = async (roleId: number,
+    replaceStackPermissionsRequest: ReplaceStackPermissionsRequest, options?: Parameters<typeof apiClient>[1]): Promise<ResponseStackPermissionRule> => {
+
+  return apiClient<ResponseStackPermissionRule>(getPutApiV1AdminRolesRoleIdStackPermissionsUrl(roleId),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(replaceStackPermissionsRequest)
+  }
+);}
+
+
+
+
+
+export const getPutApiV1AdminRolesRoleIdStackPermissionsMutationOptions = <TError = ResponseEmpty,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putApiV1AdminRolesRoleIdStackPermissions>>, TError,{roleId: number;data: ReplaceStackPermissionsRequest}, TContext>, request?: SecondParameter<typeof apiClient>}
+): UseMutationOptions<Awaited<ReturnType<typeof putApiV1AdminRolesRoleIdStackPermissions>>, TError,{roleId: number;data: ReplaceStackPermissionsRequest}, TContext> => {
+
+const mutationKey = ['putApiV1AdminRolesRoleIdStackPermissions'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof putApiV1AdminRolesRoleIdStackPermissions>>, {roleId: number;data: ReplaceStackPermissionsRequest}> = (props) => {
+          const {roleId,data} = props ?? {};
+
+          return  putApiV1AdminRolesRoleIdStackPermissions(roleId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PutApiV1AdminRolesRoleIdStackPermissionsMutationResult = NonNullable<Awaited<ReturnType<typeof putApiV1AdminRolesRoleIdStackPermissions>>>
+    export type PutApiV1AdminRolesRoleIdStackPermissionsMutationBody = ReplaceStackPermissionsRequest
+    export type PutApiV1AdminRolesRoleIdStackPermissionsMutationError = ResponseEmpty
+
+    /**
+ * @summary Replace a role's stack permissions
+ */
+export const usePutApiV1AdminRolesRoleIdStackPermissions = <TError = ResponseEmpty,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putApiV1AdminRolesRoleIdStackPermissions>>, TError,{roleId: number;data: ReplaceStackPermissionsRequest}, TContext>, request?: SecondParameter<typeof apiClient>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof putApiV1AdminRolesRoleIdStackPermissions>>,
+        TError,
+        {roleId: number;data: ReplaceStackPermissionsRequest},
+        TContext
+      > => {
+      return useMutation(getPutApiV1AdminRolesRoleIdStackPermissionsMutationOptions(options), queryClient);
     }
     export const getDeleteApiV1AdminRolesRoleIdStackPermissionsPermissionIdUrl = (roleId: number,
     permissionId: number,) => {

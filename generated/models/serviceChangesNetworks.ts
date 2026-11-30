@@ -7,4 +7,7 @@
  */
 import type { ServiceNetworkConfig } from './serviceNetworkConfig';
 
-export type ServiceChangesNetworks = {[key: string]: ServiceNetworkConfig | null};
+/**
+ * @nullable
+ */
+export type ServiceChangesNetworks = {[key: string]: ServiceNetworkConfig | null} | null;

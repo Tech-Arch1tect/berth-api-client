@@ -27,6 +27,7 @@ export interface ServiceChanges {
   /** @nullable */
   image?: string | null;
   labels?: ServiceChangesLabels;
+  /** @nullable */
   networks?: ServiceChangesNetworks;
   /** @nullable */
   ports?: PortMapping[] | null;

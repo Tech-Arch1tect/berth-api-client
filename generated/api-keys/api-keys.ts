@@ -27,11 +27,13 @@ import type {
 import type {
   AddScopeRequest,
   CreateAPIKeyRequest,
+  ReplaceScopesRequest,
   ResponseAPIKeyInfo,
   ResponseAPIKeyInfo2,
   ResponseAPIKeyScopeInfo,
   ResponseCreateAPIKeyData,
   ResponseEmpty,
+  ResponseGrantablePermissionsData,
   ResponseMessageData3
 } from '../models';
 
@@ -229,7 +231,108 @@ export const usePostApiV1ApiKeys = <TError = ResponseEmpty,
       > => {
       return useMutation(getPostApiV1ApiKeysMutationOptions(options), queryClient);
     }
-    export const getDeleteApiV1ApiKeysIdUrl = (id: number,) => {
+    export const getGetApiV1ApiKeysGrantablePermissionsUrl = () => {
+
+
+
+
+  return `/api/v1/api-keys/grantable-permissions`
+}
+
+/**
+ * Returns every permission with its description, the permissions the caller can grant on all servers, and per accessible server the permissions the caller can grant there. Uses the same rules as adding a scope.
+ * @summary List permissions the caller can grant to API keys
+ */
+export const getApiV1ApiKeysGrantablePermissions = async ( options?: Parameters<typeof apiClient>[1]): Promise<ResponseGrantablePermissionsData> => {
+
+  return apiClient<ResponseGrantablePermissionsData>(getGetApiV1ApiKeysGrantablePermissionsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetApiV1ApiKeysGrantablePermissionsQueryKey = () => {
+    return [
+    `/api/v1/api-keys/grantable-permissions`
+    ] as const;
+    }
+
+
+export const getGetApiV1ApiKeysGrantablePermissionsQueryOptions = <TData = Awaited<ReturnType<typeof getApiV1ApiKeysGrantablePermissions>>, TError = ResponseEmpty>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1ApiKeysGrantablePermissions>>, TError, TData>>, request?: SecondParameter<typeof apiClient>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetApiV1ApiKeysGrantablePermissionsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiV1ApiKeysGrantablePermissions>>> = ({ signal }) => getApiV1ApiKeysGrantablePermissions({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getApiV1ApiKeysGrantablePermissions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetApiV1ApiKeysGrantablePermissionsQueryResult = NonNullable<Awaited<ReturnType<typeof getApiV1ApiKeysGrantablePermissions>>>
+export type GetApiV1ApiKeysGrantablePermissionsQueryError = ResponseEmpty
+
+
+export function useGetApiV1ApiKeysGrantablePermissions<TData = Awaited<ReturnType<typeof getApiV1ApiKeysGrantablePermissions>>, TError = ResponseEmpty>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1ApiKeysGrantablePermissions>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiV1ApiKeysGrantablePermissions>>,
+          TError,
+          Awaited<ReturnType<typeof getApiV1ApiKeysGrantablePermissions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiClient>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiV1ApiKeysGrantablePermissions<TData = Awaited<ReturnType<typeof getApiV1ApiKeysGrantablePermissions>>, TError = ResponseEmpty>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1ApiKeysGrantablePermissions>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiV1ApiKeysGrantablePermissions>>,
+          TError,
+          Awaited<ReturnType<typeof getApiV1ApiKeysGrantablePermissions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiClient>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiV1ApiKeysGrantablePermissions<TData = Awaited<ReturnType<typeof getApiV1ApiKeysGrantablePermissions>>, TError = ResponseEmpty>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1ApiKeysGrantablePermissions>>, TError, TData>>, request?: SecondParameter<typeof apiClient>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary List permissions the caller can grant to API keys
+ */
+
+export function useGetApiV1ApiKeysGrantablePermissions<TData = Awaited<ReturnType<typeof getApiV1ApiKeysGrantablePermissions>>, TError = ResponseEmpty>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiV1ApiKeysGrantablePermissions>>, TError, TData>>, request?: SecondParameter<typeof apiClient>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetApiV1ApiKeysGrantablePermissionsQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getDeleteApiV1ApiKeysIdUrl = (id: number,) => {
 
 
 
@@ -573,6 +676,78 @@ export const usePostApiV1ApiKeysIdScopes = <TError = ResponseEmpty,
         TContext
       > => {
       return useMutation(getPostApiV1ApiKeysIdScopesMutationOptions(options), queryClient);
+    }
+    export const getPutApiV1ApiKeysIdScopesUrl = (id: number,) => {
+
+
+
+
+  return `/api/v1/api-keys/${id}/scopes`
+}
+
+/**
+ * Replaces every scope of an API key with the given list in one transaction. Each entry is checked with the same rules as adding a single scope; if any entry cannot be granted nothing changes and the response names each failing entry by its index (details key scopes.N). Duplicate entries are merged. An empty list removes every scope.
+ * @summary Replace API key scopes
+ */
+export const putApiV1ApiKeysIdScopes = async (id: number,
+    replaceScopesRequest: ReplaceScopesRequest, options?: Parameters<typeof apiClient>[1]): Promise<ResponseAPIKeyScopeInfo> => {
+
+  return apiClient<ResponseAPIKeyScopeInfo>(getPutApiV1ApiKeysIdScopesUrl(id),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(replaceScopesRequest)
+  }
+);}
+
+
+
+
+
+export const getPutApiV1ApiKeysIdScopesMutationOptions = <TError = ResponseEmpty,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putApiV1ApiKeysIdScopes>>, TError,{id: number;data: ReplaceScopesRequest}, TContext>, request?: SecondParameter<typeof apiClient>}
+): UseMutationOptions<Awaited<ReturnType<typeof putApiV1ApiKeysIdScopes>>, TError,{id: number;data: ReplaceScopesRequest}, TContext> => {
+
+const mutationKey = ['putApiV1ApiKeysIdScopes'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof putApiV1ApiKeysIdScopes>>, {id: number;data: ReplaceScopesRequest}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  putApiV1ApiKeysIdScopes(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PutApiV1ApiKeysIdScopesMutationResult = NonNullable<Awaited<ReturnType<typeof putApiV1ApiKeysIdScopes>>>
+    export type PutApiV1ApiKeysIdScopesMutationBody = ReplaceScopesRequest
+    export type PutApiV1ApiKeysIdScopesMutationError = ResponseEmpty
+
+    /**
+ * @summary Replace API key scopes
+ */
+export const usePutApiV1ApiKeysIdScopes = <TError = ResponseEmpty,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putApiV1ApiKeysIdScopes>>, TError,{id: number;data: ReplaceScopesRequest}, TContext>, request?: SecondParameter<typeof apiClient>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof putApiV1ApiKeysIdScopes>>,
+        TError,
+        {id: number;data: ReplaceScopesRequest},
+        TContext
+      > => {
+      return useMutation(getPutApiV1ApiKeysIdScopesMutationOptions(options), queryClient);
     }
     export const getDeleteApiV1ApiKeysIdScopesScopeIdUrl = (id: number,
     scopeId: number,) => {
