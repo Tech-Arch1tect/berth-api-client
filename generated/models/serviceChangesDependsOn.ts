@@ -7,4 +7,7 @@
  */
 import type { DependsOnConfig } from './dependsOnConfig';
 
-export type ServiceChangesDependsOn = {[key: string]: DependsOnConfig};
+/**
+ * @nullable
+ */
+export type ServiceChangesDependsOn = {[key: string]: DependsOnConfig} | null;

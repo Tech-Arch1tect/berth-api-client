@@ -19,6 +19,7 @@ import type { VolumeMount2 } from './volumeMount2';
 export interface ServiceChanges {
   build?: BuildConfig | null;
   command?: CommandConfig | null;
+  /** @nullable */
   depends_on?: ServiceChangesDependsOn;
   deploy?: DeployConfig | null;
   entrypoint?: CommandConfig | null;
@@ -26,6 +27,8 @@ export interface ServiceChanges {
   healthcheck?: HealthcheckConfig | null;
   /** @nullable */
   image?: string | null;
+  /** @nullable */
+  init?: boolean | null;
   labels?: ServiceChangesLabels;
   /** @nullable */
   networks?: ServiceChangesNetworks;
