@@ -12,7 +12,6 @@ export interface StackStats {
   collected_at: string;
   containers: ContainerStats[];
   host: HostStats;
-  /** @nullable */
-  sample_window_seconds: number | null;
+  sample_window_seconds: number;
   stack_name: string;
 }

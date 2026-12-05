@@ -7,72 +7,135 @@
  */
 
 export interface ContainerStats {
-  /** @minimum 0 */
-  block_read_bytes: number;
+  /**
+     * @minimum 0
+     * @nullable
+     */
+  block_read_bytes: number | null;
   /** @nullable */
   block_read_bytes_per_second: number | null;
-  /** @minimum 0 */
-  block_read_ops: number;
-  /** @minimum 0 */
-  block_write_bytes: number;
+  /**
+     * @minimum 0
+     * @nullable
+     */
+  block_read_ops: number | null;
+  /**
+     * @minimum 0
+     * @nullable
+     */
+  block_write_bytes: number | null;
   /** @nullable */
   block_write_bytes_per_second: number | null;
-  /** @minimum 0 */
-  block_write_ops: number;
+  /**
+     * @minimum 0
+     * @nullable
+     */
+  block_write_ops: number | null;
+  /** @nullable */
+  cpu_limit_cores: number | null;
   /** @nullable */
   cpu_percent_of_host: number | null;
   /** @nullable */
-  cpu_percent_of_quota: number | null;
-  cpu_quota_cores: number;
-  /** @minimum 0 */
-  cpu_system_time: number;
+  cpu_percent_of_limit: number | null;
+  /** @nullable */
+  cpu_system_seconds: number | null;
   /** @nullable */
   cpu_throttled_percent: number | null;
   /** @nullable */
   cpu_usage_cores: number | null;
-  /** @minimum 0 */
-  cpu_user_time: number;
-  /** @minimum 0 */
-  memory_anon: number;
-  /** @minimum 0 */
-  memory_current: number;
-  /** @minimum 0 */
-  memory_file: number;
-  /** @minimum 0 */
-  memory_inactive_file: number;
-  /** @minimum 0 */
-  memory_limit: number;
-  /** @minimum 0 */
-  memory_limit_hits: number;
-  /** @minimum 0 */
-  memory_peak: number;
+  /** @nullable */
+  cpu_user_seconds: number | null;
+  /**
+     * @minimum 0
+     * @nullable
+     */
+  memory_anon_bytes: number | null;
+  /**
+     * @minimum 0
+     * @nullable
+     */
+  memory_current_bytes: number | null;
+  /**
+     * @minimum 0
+     * @nullable
+     */
+  memory_file_bytes: number | null;
+  /**
+     * @minimum 0
+     * @nullable
+     */
+  memory_inactive_file_bytes: number | null;
+  /**
+     * @minimum 0
+     * @nullable
+     */
+  memory_limit_bytes: number | null;
+  /**
+     * @minimum 0
+     * @nullable
+     */
+  memory_limit_hits: number | null;
+  /**
+     * @minimum 0
+     * @nullable
+     */
+  memory_peak_bytes: number | null;
   /** @nullable */
   memory_percent_of_host: number | null;
   /** @nullable */
   memory_percent_of_limit: number | null;
-  /** @minimum 0 */
-  memory_swap: number;
-  /** @minimum 0 */
-  memory_working_set: number;
+  /**
+     * @minimum 0
+     * @nullable
+     */
+  memory_swap_bytes: number | null;
+  /**
+     * @minimum 0
+     * @nullable
+     */
+  memory_working_set_bytes: number | null;
   name: string;
-  /** @minimum 0 */
-  network_rx_bytes: number;
+  /**
+     * @minimum 0
+     * @nullable
+     */
+  network_rx_bytes: number | null;
   /** @nullable */
   network_rx_bytes_per_second: number | null;
-  /** @minimum 0 */
-  network_rx_packets: number;
-  /** @minimum 0 */
-  network_tx_bytes: number;
+  /**
+     * @minimum 0
+     * @nullable
+     */
+  network_rx_packets: number | null;
+  /**
+     * @minimum 0
+     * @nullable
+     */
+  network_tx_bytes: number | null;
   /** @nullable */
   network_tx_bytes_per_second: number | null;
-  /** @minimum 0 */
-  network_tx_packets: number;
-  /** @minimum 0 */
-  oom_kills: number;
-  /** @minimum 0 */
-  page_faults: number;
-  /** @minimum 0 */
-  page_major_faults: number;
+  /**
+     * @minimum 0
+     * @nullable
+     */
+  network_tx_packets: number | null;
+  /**
+     * @minimum 0
+     * @nullable
+     */
+  oom_kills: number | null;
+  /**
+     * @minimum 0
+     * @nullable
+     */
+  page_faults: number | null;
+  /**
+     * @minimum 0
+     * @nullable
+     */
+  page_major_faults: number | null;
   service_name: string;
+  /** @nullable */
+  started_at: string | null;
   state: string;
 }

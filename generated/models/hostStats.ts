@@ -7,12 +7,22 @@
  */
 
 export interface HostStats {
-  cpu_cores: number;
-  load_1: number;
-  load_15: number;
-  load_5: number;
-  /** @minimum 0 */
-  memory_available: number;
-  /** @minimum 0 */
-  memory_total: number;
+  /** @nullable */
+  cpu_cores: number | null;
+  /** @nullable */
+  load_1: number | null;
+  /** @nullable */
+  load_15: number | null;
+  /** @nullable */
+  load_5: number | null;
+  /**
+     * @minimum 0
+     * @nullable
+     */
+  memory_available_bytes: number | null;
+  /**
+     * @minimum 0
+     * @nullable
+     */
+  memory_total_bytes: number | null;
 }

@@ -172,7 +172,7 @@ export const getPatchApiV1ServersServeridStacksStacknameComposeUrl = (serverid: 
 }
 
 /**
- * Updates the Docker Compose configuration with the specified changes. Supports preview mode to see changes without applying. Requires files.write permission.
+ * Updates the Docker Compose configuration with the specified changes. Supports preview mode to see changes without applying. The answer holds the whole file, so this requires both files.read and files.write.
  * @summary Update compose configuration
  */
 export const patchApiV1ServersServeridStacksStacknameCompose = async (serverid: number,
