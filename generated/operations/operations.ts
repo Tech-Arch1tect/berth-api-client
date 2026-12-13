@@ -38,7 +38,7 @@ export const getPostApiV1ServersServeridStacksStacknameOperationsUrl = (serverid
 }
 
 /**
- * Starts a Docker Compose operation against the specified stack and returns its operation ID.
+ * Starts a Docker Compose operation against the specified stack and returns its operation ID. The exec command is refused with 400: commands in containers run through the terminal or a scheduled job.
  * @summary Start a stack operation
  */
 export const postApiV1ServersServeridStacksStacknameOperations = async (serverid: number,
