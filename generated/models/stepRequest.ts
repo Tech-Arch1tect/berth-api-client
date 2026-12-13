@@ -8,10 +8,9 @@
 
 export interface StepRequest {
   arguments?: string[];
+  operation?: string;
   run_after_failure: boolean;
-  /** @items.minimum 0 */
-  server_ids?: number[];
-  service?: string;
+  services?: string[];
   settle_seconds?: number;
   timeout_seconds?: number;
   type: string;

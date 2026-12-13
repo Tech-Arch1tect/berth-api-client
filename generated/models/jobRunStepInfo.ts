@@ -14,6 +14,7 @@ export interface JobRunStepInfo {
   finished_at: string | null;
   /** @minimum 0 */
   id: number;
+  operation: string;
   /**
      * @minimum 0
      * @nullable
@@ -21,7 +22,7 @@ export interface JobRunStepInfo {
   operation_log_id: number | null;
   reason: string;
   run_after_failure: boolean;
-  service: string;
+  services: string[];
   /** @nullable */
   started_at: string | null;
   state: string;

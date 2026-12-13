@@ -13,6 +13,7 @@ export interface JobRunTargetInfo {
   /** @minimum 0 */
   server_id: number;
   server_name: string;
+  stack_name: string;
   state: string;
   steps: JobRunStepInfo[];
 }

@@ -7,8 +7,7 @@
  */
 import type { DestinationOption } from './destinationOption';
 import type { JobRunSummary } from './jobRunSummary';
-import type { JobServerInfo } from './jobServerInfo';
-import type { JobStepInfo } from './jobStepInfo';
+import type { JobTargetInfo } from './jobTargetInfo';
 import type { UserRef } from './userRef';
 
 export interface JobInfo {
@@ -28,9 +27,7 @@ export interface JobInfo {
   paused_at: string | null;
   paused_by: UserRef | null;
   paused_reason: string;
-  servers: JobServerInfo[];
-  stack_name: string;
-  steps: JobStepInfo[];
+  targets: JobTargetInfo[];
   timezone: string;
   updated_at: string;
   window_end: string;

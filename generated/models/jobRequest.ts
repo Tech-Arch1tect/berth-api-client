@@ -5,7 +5,7 @@
  * Berth: Opinionated docker compose stack management API
  * OpenAPI spec version: 1.0.0
  */
-import type { StepRequest } from './stepRequest';
+import type { TargetRequest } from './targetRequest';
 
 export interface JobRequest {
   cron_expression: string;
@@ -13,10 +13,7 @@ export interface JobRequest {
   destination_ids: number[];
   name: string;
   notify_on: string;
-  /** @items.minimum 0 */
-  server_ids: number[];
-  stack_name: string;
-  steps: StepRequest[];
+  targets: TargetRequest[];
   timezone: string;
   window_end: string;
 }

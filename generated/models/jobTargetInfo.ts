@@ -5,10 +5,14 @@
  * Berth: Opinionated docker compose stack management API
  * OpenAPI spec version: 1.0.0
  */
+import type { JobStepInfo } from './jobStepInfo';
 
-export interface JobServerInfo {
-  deleted: boolean;
+export interface JobTargetInfo {
+  continue_on_failure: boolean;
+  server_deleted: boolean;
   /** @minimum 0 */
   server_id: number;
   server_name: string;
+  stack_name: string;
+  steps: JobStepInfo[];
 }

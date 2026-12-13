@@ -6,6 +6,7 @@
  * OpenAPI spec version: 1.0.0
  */
 import type { JobRunStatus } from './jobRunStatus';
+import type { JobTargetStatus } from './jobTargetStatus';
 
 export interface JobStatus {
   last_run: JobRunStatus | null;
@@ -13,6 +14,5 @@ export interface JobStatus {
   /** @nullable */
   next_run_at: string | null;
   paused: boolean;
-  servers: string[];
-  stack: string;
+  targets: JobTargetStatus[];
 }
