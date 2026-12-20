@@ -11,5 +11,8 @@ export interface ComposeService {
   containers: Container[];
   image?: string;
   name: string;
+  one_shot: boolean;
+  optional: boolean;
   ports?: string[];
+  state: string;
 }

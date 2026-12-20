@@ -8,6 +8,7 @@
 
 export interface StackStatistics {
   healthy_stacks: number;
+  starting_stacks: number;
   total_stacks: number;
   unhealthy_stacks: number;
 }

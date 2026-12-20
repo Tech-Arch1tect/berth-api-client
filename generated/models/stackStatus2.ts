@@ -9,4 +9,5 @@
 export interface StackStatus2 {
   healthy: boolean;
   name: string;
+  status: string;
 }

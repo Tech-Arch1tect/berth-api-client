@@ -17,5 +17,6 @@ export interface Stack {
   /** @minimum 0 */
   server_id: number;
   server_name: string;
+  status: string;
   total_containers: number;
 }

@@ -9,7 +9,9 @@
 export interface StackHealthDetails {
   healthy_count: number;
   percentage: number;
+  ready_services: number;
   reasons: string[];
+  required_services: number;
   stopped_count: number;
   unhealthy_count: number;
 }

@@ -15,4 +15,5 @@ export interface StackDetails {
   server_id: number;
   server_name: string;
   services: ComposeService[];
+  status: string;
 }
